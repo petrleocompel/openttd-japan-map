@@ -70,3 +70,43 @@ def test_small_island_dry_site():
     assert len(towns) == 1
     assert heights[y, x] == 1
     assert np.array_equal(heights == 0, coast)
+
+
+@pytest.mark.parametrize("ccw", [False, True])
+def test_rotation_matches_editor_and_water(ccw):
+    from japanmap.maps import game_tile, image_tile
+    from japanmap.scenario import config
+
+    p = PROFILES["4k"]
+    r, c = 2005, 2325  # Otsu
+    x, y = (np.float32(import_coord(i, p.size)) for i in (r, c))
+    target = (1 - y, x) if ccw else (x, y)
+    tile = tuple(int(pos * (p.size - 1)) for pos in target)
+    assert tile == game_tile(r, c, p.size, ccw)
+    assert image_tile(*tile, p.size, ccw) == (r, c)
+    assert f"heightmap_rotation = {0 if ccw else 1}" in config(p, 20, False, ccw)
+    terrain = np.zeros((p.size, p.size), dtype=np.uint8)
+    terrain[r, c] = 1
+    actual = {"Otsu": {"x": tile[0], "y": tile[1], "population": 100}}
+    validate([{"name": "Otsu", "x": x, "y": y}], actual, p.size, terrain, ccw)
+    with pytest.raises(ValueError, match="Displaced"):
+        validate([{"name": "Otsu", "x": x, "y": y}], actual, p.size, terrain, not ccw)
+
+
+def test_small_village_and_otsu_are_eligible():
+    rows = read_towns()
+    village = next(t for t in rows if t["name"] == "Hinoemata")
+    assert village["population"] < 1000
+    otsu = next(t for t in rows if t["name"] == "Otsu")
+    assert otsu["capital"] and otsu["name_ja"] == "大津市"
+    towns, _ = place(np.ones((1024, 1024), dtype=np.uint8), PROFILES["1k"], [otsu, village])
+    assert {t["name"] for t in towns} == {"Otsu", "Hinoemata"}
+
+
+def test_newgrfs_must_match_requested_variant():
+    plain = "JAPAN_MAP 512 512 40 1950 1 game\n"
+    active = plain + "JAPAN_GRF a/jpland.grf\nJAPAN_GRF b/jptrees.grf\nJAPAN_GRF c/jpbuild.grf"
+    assert parse(active, 512, "game", japan=True)["newgrfs"] == ["jpland.grf", "jptrees.grf", "jpbuild.grf"]
+    for report, japan in ((plain, True), (active, False), (active.split("JAPAN_GRF c")[0], True)):
+        with pytest.raises(ValueError, match="active NewGRFs"):
+            parse(report, 512, "game", japan=japan)

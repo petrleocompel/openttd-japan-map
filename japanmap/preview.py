@@ -3,10 +3,10 @@
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-from .maps import BAY_CITIES, PROFILES
+from .maps import BAY_CITIES, PROFILES, image_tile
 
 
-def preview(elevation, profile, towns, info):
+def preview(elevation, profile, towns, info, ccw=False):
     size = min(1600, max(960, profile.size))
     h = np.asarray(Image.fromarray(elevation).resize((size, size), Image.Resampling.BOX), dtype=np.float32)
     palette = np.array(
@@ -40,6 +40,7 @@ def preview(elevation, profile, towns, info):
             "Fukuoka",
             "Naha",
             "Niigata",
+            "Otsu",
             "Nagoya",
             "Kagoshima",
             "Hiroshima",
@@ -48,7 +49,8 @@ def preview(elevation, profile, towns, info):
     points = []
     for t in reversed(towns):
         pos = info["towns"][t["name"]]
-        x, y = round(pos["y"] * size / profile.size), round(pos["x"] * size / profile.size)
+        row, col = image_tile(pos["x"], pos["y"], profile.size, ccw)
+        x, y = round(col * size / profile.size), round(row * size / profile.size)
         major = t["name"] in labels
         r = 5 if major else 2 if t["city"] else 1
         draw.ellipse(
@@ -59,7 +61,7 @@ def preview(elevation, profile, towns, info):
     for x, y, name in points:
         left = name in {"Hiroshima", "Kagoshima", "Niigata", "Osaka", "Sapporo", "Yokohama"}
         draw.text(
-            (x - 9 if left else x + 9, y),
+            (x - 9 if left else x + 9, y - 22 if name == "Otsu" else y),
             name,
             fill=cream,
             font=font,

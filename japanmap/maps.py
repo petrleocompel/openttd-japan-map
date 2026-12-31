@@ -43,7 +43,6 @@ class Profile:
     size: int
     height: int
     spacing: int
-    minimum: int
     crs: str = JAPAN
     bounds: tuple = (-1250000, -1250000, 1250000, 1250000)
 
@@ -56,12 +55,12 @@ class Profile:
 
 
 PROFILES = {
-    "tokyo": Profile(512, 32, 16, 30000, "EPSG:32654", (345000, 3880000, 445000, 3980000)),
-    "1k": Profile(1024, 18, 14, 100000),
-    "2k": Profile(2048, 30, 14, 45000),
-    "4k": Profile(4096, 48, 13, 10000),
-    "8k": Profile(8192, 72, 12, 2000),
-    "16k": Profile(16384, 96, 11, 0),
+    "tokyo": Profile(512, 32, 16, "EPSG:32654", (345000, 3880000, 445000, 3980000)),
+    "1k": Profile(1024, 18, 14),
+    "2k": Profile(2048, 30, 14),
+    "4k": Profile(4096, 48, 13),
+    "8k": Profile(8192, 72, 12),
+    "16k": Profile(16384, 96, 11),
 }
 
 
@@ -79,7 +78,7 @@ def read_towns():
 
 
 def import_coord(pixel, size):
-    # The clockwise importer transposes image axes and truncates x * Map::MaxX().
+    # The engine rotates the normalized town coordinates with the heightmap.
     return round((pixel + 0.5) / (size - 1), 9)
 
 
@@ -132,6 +131,15 @@ def grade(terrain, y, x, height):
     block[block > 0] = gray
 
 
+def game_tile(row, col, size, ccw):
+    # The heightmap samples are corners. Reversing a tile swaps its two corners.
+    return (size - 2 - col, row) if ccw else (row, col)
+
+
+def image_tile(x, y, size, ccw):
+    return (y, size - 2 - x) if ccw else (x, y)
+
+
 def place(terrain, profile, rows):
     if terrain.shape != (profile.size, profile.size) or terrain.dtype != np.uint8:
         raise ValueError("Expected an 8-bit square heightmap matching the profile")
@@ -151,9 +159,6 @@ def place(terrain, profile, rows):
         log.append(record)
         if not (0 <= row < profile.size and 0 <= col < profile.size):
             record["status"] = "outside"
-            continue
-        if pop < profile.minimum and not priority(t) and t["id"] not in PORT_IDS:
-            record["status"] = "below threshold"
             continue
         if name in names:
             name = f"{name} ({t['id']})"

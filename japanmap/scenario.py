@@ -9,16 +9,17 @@ from pathlib import Path
 import numpy as np
 from scipy.ndimage import label
 
-from .maps import ROOT
+from .maps import ROOT, game_tile, image_tile
+from .newgrf import JAPAN_SET, install
 
 
-def config(profile, industries, autosave):
+def config(profile, industries, autosave, ccw=False):
     bits = profile.size.bit_length() - 1
     return f"""[game_creation]
 map_x = {bits}
 map_y = {bits}
 heightmap_height = {profile.height}
-heightmap_rotation = 1
+heightmap_rotation = {int(not ccw)}
 starting_year = 1950
 amount_of_rivers = 0
 custom_industry_number = {industries}
@@ -35,7 +36,8 @@ autosave_on_exit = {str(autosave).lower()}
 """
 
 
-def parse(stdout, size, mode):
+def parse(stdout, size, mode, japan=False):
+    active = []
     info, towns, water = None, {}, 0
     for line in stdout.splitlines():
         if line.startswith("JAPAN_WATER "):
@@ -50,6 +52,8 @@ def parse(stdout, size, mode):
                 "companies": int(companies),
                 "state": state,
             }
+        elif line.startswith("JAPAN_GRF "):
+            active.append(Path(line.split(maxsplit=1)[1]).name.lower())
         elif line.startswith("JAPAN_TOWN "):
             _, x, y, pop, name = line.split(maxsplit=4)
             if name in towns:
@@ -61,21 +65,23 @@ def parse(stdout, size, mode):
         raise ValueError(f"Unexpected game state: {info}")
     if mode == "editor":
         info["inland_tiles"] = water
-    return dict(**info, towns=towns)
+    if active != ([item.file for item in JAPAN_SET] if japan else []):
+        raise ValueError(f"Unexpected active NewGRFs: {active}")
+    return dict(**info, towns=towns, newgrfs=active)
 
 
-def validate(towns, actual, size, heightmap):
+def validate(towns, actual, size, heightmap, ccw=False):
     wanted = {t["name"] for t in towns}
     if wanted != actual.keys():
         raise ValueError(f"Town mismatch: {sorted(wanted ^ actual.keys())}")
     for town in towns:
         name = town["name"]
         meta = actual[name]
-        r, c = meta["x"], meta["y"]
-        target = [int(town[k] * (size - 1)) for k in ("x", "y")]
+        r, c = image_tile(meta["x"], meta["y"], size, ccw)
+        target = tuple(int(town[k] * (size - 1)) for k in ("x", "y"))
         if not heightmap[r, c] or max(abs(r - target[0]), abs(c - target[1])) > 4:
             raise ValueError(f"Displaced town: {name} {target} -> {(r, c)}")
-        if [r, c] != target:
+        if (r, c) != target:
             # Even a short move may cross a strait.
             local = heightmap[r - 6 : r + 7, c - 6 : c + 7]
             land, _ = label(local != 0)
@@ -85,7 +91,7 @@ def validate(towns, actual, size, heightmap):
             raise ValueError(f"Empty town: {name}")
 
 
-def export(folder: Path, engine, profile, heightmap, towns, inland=None):
+def export(folder: Path, engine, profile, heightmap, towns, inland=None, *, ccw=False, japan=False):
     binary = ROOT / ".cache/engines" / f"{engine}-build"
     if not (binary / "stock").exists():
         raise FileNotFoundError(f"Run python tools/engine.py {engine} first")
@@ -93,14 +99,18 @@ def export(folder: Path, engine, profile, heightmap, towns, inland=None):
     industries = max(15, min(6000, round(np.count_nonzero(heightmap) / 1700)))
     with tempfile.TemporaryDirectory(prefix="japan-") as tmp:
         work = Path(tmp)
+        grf_config = install(work) if japan else ""
         cfg = work / "openttd.cfg"
         water_file = work / "inland.txt"
         with water_file.open("w") as stream:
             if inland is not None:
-                np.savetxt(stream, np.argwhere(inland), fmt="%d")
+                pixels = np.argwhere(inland)
+                coords = game_tile(*pixels.T, profile.size, ccw)
+                np.savetxt(stream, np.column_stack(coords), fmt="%d")
 
         def run(file, *, edit=False, stock=False):
-            cfg.write_text(config(profile, industries, stock))
+            # Only the editor gets a preset. The game must find the sets in the scenario.
+            cfg.write_text(config(profile, industries, stock, ccw) + (grf_config if edit else ""))
             args = [
                 binary / ("stock" if stock else "openttd"),
                 "-c",
@@ -139,21 +149,22 @@ def export(folder: Path, engine, profile, heightmap, towns, inland=None):
                     f"{engine} exited {result.returncode} reading {file}: {result.stdout[-1500:]}"
                 )
             if not stock:
-                return parse(result.stdout, profile.size, "editor" if edit else "game")
+                return parse(result.stdout, profile.size, "editor" if edit else "game", japan)
 
         initial = run(folder / "heightmap.png", edit=True)
-        validate(towns, initial["towns"], profile.size, heightmap)
+        validate(towns, initial["towns"], profile.size, heightmap, ccw)
         run(scenario, stock=True)
         saved = work / "save/autosave/exit.sav"
         if not saved.is_file():
             raise RuntimeError(f"{engine} did not create an exit save")
         loaded = run(saved)
-        validate(towns, loaded["towns"], profile.size, heightmap)
+        validate(towns, loaded["towns"], profile.size, heightmap, ccw)
         for name, info in loaded["towns"].items():
             if any(info[k] != initial["towns"][name][k] for k in ("x", "y")):
                 raise ValueError(f"Moved on reload: {name}")
         report = {
             "engine": engine,
+            "rotation": "ccw" if ccw else "cw",
             "editor": initial,
             "reloaded": loaded,
             "save_bytes": saved.stat().st_size,
