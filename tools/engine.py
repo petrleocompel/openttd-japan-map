@@ -45,6 +45,15 @@ def replace_once(text, anchor, code):
 
 
 def patch(src):
+    # The command-line editor skips the new-game NewGRF reset on heightmap import.
+    main = src / "src/openttd.cpp"
+    main.write_text(
+        replace_once(
+            main.read_text(),
+            "\t\t\tGenerateWorld(GWM_HEIGHTMAP,",
+            "\t\t\tResetGRFConfig(true);\n",
+        )
+    )
     world = src / "src/genworld.cpp"
     driver = src / "src/video/null_v.cpp"
     world.write_text(
@@ -88,6 +97,7 @@ def patch(src):
         '#include "../safeguards.h"',
         """
 #include "../town.h"
+#include "../newgrf_config.h"
 #include "../industry.h"
 #include "../openttd.h"
 #include "../company_base.h"
@@ -107,6 +117,10 @@ def patch(src):
     if (std::getenv("JAPAN_REPORT")) {
         fmt::print("JAPAN_MAP {} {} {} {} {} {}\\n", Map::SizeX(), Map::SizeY(),
                 Industry::GetNumItems(), JAPAN_YEAR, Company::GetNumItems(), _game_mode == GameMode::Editor ? "editor" : "game");
+        for (const auto &grf : _grfconfig) {
+            if (grf->status != GRFStatus::Activated) throw std::runtime_error("inactive NewGRF");
+            fmt::print("JAPAN_GRF {}\\n", grf->filename);
+        }
         for (const Town *t : Town::Iterate()) {
             fmt::print("JAPAN_TOWN {} {} {} {}\\n", TileX(t->xy), TileY(t->xy), t->cache.population, std::string_view(t->name));
         }
@@ -133,7 +147,7 @@ def build(name, jobs):
             tar.extractall(CACHE, filter="data")
             (CACHE / prefix).rename(src)
         else:
-            for leaf in ("src/genworld.cpp", "src/video/null_v.cpp"):
+            for leaf in ("src/openttd.cpp", "src/genworld.cpp", "src/video/null_v.cpp"):
                 (src / leaf).write_bytes(tar.extractfile(f"{prefix}/{leaf}").read())
     subprocess.run(
         [
