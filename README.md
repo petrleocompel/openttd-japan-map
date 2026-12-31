@@ -1,61 +1,64 @@
-# Japonsko pro OpenTTD
+# Japan for OpenTTD
 
-Scénáře pro OpenTTD 16.0 a JGR Patch Pack 0.74.0. Hra začíná v roce 1950 v mírném podnebí. Města vycházejí ze sčítání lidu v roce 2020. Vlakové tratě, dálkové silnice a spojení mezi ostrovy staví hráč.
+**English** · [Čeština](README.cs.md)
 
-[Stáhnout scénáře](https://github.com/petrleocompel/openttd-japan-map/releases/latest) · [Mapa celého Japonska](docs/japan-4k.png) · [GitHub Actions](https://github.com/petrleocompel/openttd-japan-map/actions/workflows/maps.yml)
+Build a transport network across Japan in **OpenTTD 16.0** or **JGR Patch Pack 0.74.0**. Start in 1950 in a temperate climate, with towns based on Japan’s 2020 census. You decide where to lay tracks, build long-distance roads and connect the islands.
 
-![Ócu u jezera Biwa a Kjóto na mapě 4K s Japan Set, otočení doleva](docs/screenshots/otsu-ccw.png)
+[Download scenarios](https://github.com/petrleocompel/openttd-japan-map/releases/latest) · [View the full map](docs/japan-4k.png) · [GitHub Actions](https://github.com/petrleocompel/openttd-japan-map/actions/workflows/maps.yml)
 
-*Ócu a Kjóto na mapě 4K s Japan Set, otočení doleva. [Porovnat obě orientace](#záběry-ze-hry)*
+![Otsu on Lake Biwa and nearby Kyoto on the counterclockwise 4K map with Japan Set](docs/screenshots/otsu-ccw.png)
 
-## Jak začít hrát
+*Otsu and Kyoto on the 4K map with Japan Set, rotated counterclockwise. [Compare both orientations](#screenshots)*
 
-1. Vyber velikost, grafiku a orientaci. **Vpravo (CW)** je původní otočení o 45° po směru hodinových ručiček. **Vlevo (CCW)** otáčí mapu o 45° proti směru. Ve hře se pohledy liší o 90°.
-2. Rozbal soubor `.scn` do složky `scenario` ve svém uživatelském adresáři OpenTTD. Ve hře zvol **Hrát scénář**.
-3. Pro grafiku ze snímků vyber **Japan Set**. Pokud doplňky chybí, v okně výběru scénáře použij **Najít chybějící obsah online** a stáhni všechny tři NewGRF. Základní varianty žádné doplňky nevyžadují.
+## How to play
 
-| Mapa | Hra | Obcí | Základ vpravo | Základ vlevo | Japan Set vpravo | Japan Set vlevo |
+1. Choose a map size, graphics set and orientation below. **CW** rotates the map 45° clockwise from north up. **CCW** rotates it 45° counterclockwise. The two views differ by 90° in the game.
+2. Extract the `.scn` file into the `scenario` folder in your OpenTTD user directory. Start the game and select **Play Scenario**.
+3. For the graphics shown in the screenshots, choose **Japan Set**. If the scenario lists missing files, select **Find missing content online** and download all three NewGRFs. The base scenarios require no add-ons.
+
+| Map | Game | Towns | Base CW | Base CCW | Japan Set CW | Japan Set CCW |
 |---|---|---:|---|---|---|---|
 | 1K | OpenTTD | 414 | [CW](https://github.com/petrleocompel/openttd-japan-map/releases/latest/download/japan-1k-vanilla.zip) | [CCW](https://github.com/petrleocompel/openttd-japan-map/releases/latest/download/japan-1k-vanilla-ccw.zip) | [CW · JP](https://github.com/petrleocompel/openttd-japan-map/releases/latest/download/japan-1k-vanilla-japan-set.zip) | [CCW · JP](https://github.com/petrleocompel/openttd-japan-map/releases/latest/download/japan-1k-vanilla-ccw-japan-set.zip) |
 | 2K | OpenTTD | 922 | [CW](https://github.com/petrleocompel/openttd-japan-map/releases/latest/download/japan-2k-vanilla.zip) | [CCW](https://github.com/petrleocompel/openttd-japan-map/releases/latest/download/japan-2k-vanilla-ccw.zip) | [CW · JP](https://github.com/petrleocompel/openttd-japan-map/releases/latest/download/japan-2k-vanilla-japan-set.zip) | [CCW · JP](https://github.com/petrleocompel/openttd-japan-map/releases/latest/download/japan-2k-vanilla-ccw-japan-set.zip) |
-| 4K | OpenTTD | 1 495 | [CW](https://github.com/petrleocompel/openttd-japan-map/releases/latest/download/japan-4k-vanilla.zip) | [CCW](https://github.com/petrleocompel/openttd-japan-map/releases/latest/download/japan-4k-vanilla-ccw.zip) | [CW · JP](https://github.com/petrleocompel/openttd-japan-map/releases/latest/download/japan-4k-vanilla-japan-set.zip) | [CCW · JP](https://github.com/petrleocompel/openttd-japan-map/releases/latest/download/japan-4k-vanilla-ccw-japan-set.zip) |
-| 8K | JGRPP | 1 696 | [CW](https://github.com/petrleocompel/openttd-japan-map/releases/latest/download/japan-8k-jgr.zip) | [CCW](https://github.com/petrleocompel/openttd-japan-map/releases/latest/download/japan-8k-jgr-ccw.zip) | [CW · JP](https://github.com/petrleocompel/openttd-japan-map/releases/latest/download/japan-8k-jgr-japan-set.zip) | [CCW · JP](https://github.com/petrleocompel/openttd-japan-map/releases/latest/download/japan-8k-jgr-ccw-japan-set.zip) |
-| 16K | JGRPP | 1 718 | [CW](https://github.com/petrleocompel/openttd-japan-map/releases/latest/download/japan-16k-jgr.zip) | [CCW](https://github.com/petrleocompel/openttd-japan-map/releases/latest/download/japan-16k-jgr-ccw.zip) | [CW · JP](https://github.com/petrleocompel/openttd-japan-map/releases/latest/download/japan-16k-jgr-japan-set.zip) | [CCW · JP](https://github.com/petrleocompel/openttd-japan-map/releases/latest/download/japan-16k-jgr-ccw-japan-set.zip) |
-
-Mapy mají čtvercovou plochu od 1 024 × 1 024 do 16 384 × 16 384 políček. Největší mapa pro běžné OpenTTD je 4K, pro JGRPP 16K. Pokrývají čtverec o straně 2 500 km od Hokkaidó po Rjúkjú. Odlehlé ostrovy mimo výřez, například Minamitorišima, v mapě nejsou.
-
-## Jak najít obec
-
-V seznamu měst ve hře hledej latinkou, třeba **Otsu** (大津市) u jezera Biwa. V každém ZIPu je abecední rejstřík `town-index.csv` s herním i japonským názvem, souřadnicemi X a Y a počtem obyvatel ve hře. Poloha v rejstříku odpovídá zvolené orientaci. Náhled `preview.png` má vždy sever nahoře a jména jen u vybraných měst.
-
-Všechny celostátní mapy zachovávají 47 prefekturních center. Generátor zkouší umístit i nejmenší obce bez populačního limitu. Na menších mapách některé vynechá, pokud poblíž nenajde dost místa na souši v potřebné vzdálenosti od sousedních měst. Na 16K se vejde všech 1 718 obcí z datové sady.
-
-## Záběry ze hry
-
-Snímky pocházejí z OpenTTD 16.0 s OpenGFX 8.0. Ve variantách Japan Set jsou od začátku aktivní [JapanSet Landscape 3.2](https://bananas.openttd.org/package/newgrf/52453200), [Japanese Trees 3.0](https://bananas.openttd.org/package/newgrf/52453300) a [Japanese Buildings 3.1](https://bananas.openttd.org/package/newgrf/52453400) od stevenh a dandan. Samotné soubory NewGRF poskytuje online katalog OpenTTD. Hra v každé orientaci vytvoří vlastní zástavbu.
-
+| 4K | OpenTTD | 1,495 | [CW](https://github.com/petrleocompel/openttd-japan-map/releases/latest/download/japan-4k-vanilla.zip) | [CCW](https://github.com/petrleocompel/openttd-japan-map/releases/latest/download/japan-4k-vanilla-ccw.zip) | [CW · JP](https://github.com/petrleocompel/openttd-japan-map/releases/latest/download/japan-4k-vanilla-japan-set.zip) | [CCW · JP](https://github.com/petrleocompel/openttd-japan-map/releases/latest/download/japan-4k-vanilla-ccw-japan-set.zip) |
+| 8K | JGRPP | 1,696 | [CW](https://github.com/petrleocompel/openttd-japan-map/releases/latest/download/japan-8k-jgr.zip) | [CCW](https://github.com/petrleocompel/openttd-japan-map/releases/latest/download/japan-8k-jgr-ccw.zip) | [CW · JP](https://github.com/petrleocompel/openttd-japan-map/releases/latest/download/japan-8k-jgr-japan-set.zip) | [CCW · JP](https://github.com/petrleocompel/openttd-japan-map/releases/latest/download/japan-8k-jgr-ccw-japan-set.zip) |
+| 16K | JGRPP | 1,718 | [CW](https://github.com/petrleocompel/openttd-japan-map/releases/latest/download/japan-16k-jgr.zip) | [CCW](https://github.com/petrleocompel/openttd-japan-map/releases/latest/download/japan-16k-jgr-ccw.zip) | [CW · JP](https://github.com/petrleocompel/openttd-japan-map/releases/latest/download/japan-16k-jgr-japan-set.zip) | [CCW · JP](https://github.com/petrleocompel/openttd-japan-map/releases/latest/download/japan-16k-jgr-ccw-japan-set.zip) |
 | 4K · Vpravo (CW) | 4K · Vlevo (CCW) |
+
+The maps range from 1,024 × 1,024 to 16,384 × 16,384 tiles. The largest map for standard OpenTTD is 4K. JGRPP supports up to 16K. Each national map covers a 2,500 km square from Hokkaido to the Ryukyu Islands. Remote islands outside that area, such as Minamitorishima, are omitted.
+
+## Finding a town
+
+Search the in-game **Town directory** using Latin characters. For example, enter **Otsu** to find 大津市 on Lake Biwa. Each ZIP includes `town-index.csv`, an alphabetical list of in-game and Japanese names, X and Y coordinates for the selected orientation, and in-game populations. The overview in `preview.png` always shows north at the top and labels only selected towns.
+
+Every national map includes all 47 prefectural capitals. The generator considers every municipality regardless of population. On smaller maps, it skips towns when it cannot find a suitable site on land close to the original location and far enough from neighboring towns. All 1,718 municipalities in the dataset fit on the 16K map.
+
+## Screenshots
+
+These screenshots were taken in OpenTTD 16.0 with OpenGFX 8.0. The Japan Set scenarios use three NewGRFs by stevenh and dandan. OpenTTD’s online catalog offers [JapanSet Landscape 3.2](https://bananas.openttd.org/package/newgrf/52453200), [Japanese Trees 3.0](https://bananas.openttd.org/package/newgrf/52453300) and [Japanese Buildings 3.1](https://bananas.openttd.org/package/newgrf/52453400). The game generates a separate street and building layout for each orientation.
+
+| 4K · Clockwise (CW) | 4K · Counterclockwise (CCW) |
 |---|---|
-| **Ócu a Kjóto** | **Ócu a Kjóto** |
-| ![Ócu a Kjóto vpravo](docs/screenshots/otsu.png) | ![Ócu a Kjóto vlevo](docs/screenshots/otsu-ccw.png) |
-| **Tokijský záliv** | **Tokijský záliv** |
-| ![Tokijský záliv vpravo](docs/screenshots/tokyo.png) | ![Tokijský záliv vlevo](docs/screenshots/tokyo-ccw.png) |
-| **Hirošima** | **Hirošima** |
-| ![Hirošima vpravo](docs/screenshots/hiroshima.png) | ![Hirošima vlevo](docs/screenshots/hiroshima-ccw.png) |
+| **Otsu and Kyoto** | **Otsu and Kyoto** |
+| ![Otsu and Kyoto, clockwise](docs/screenshots/otsu.png) | ![Otsu and Kyoto, counterclockwise](docs/screenshots/otsu-ccw.png) |
+| **Tokyo Bay** | **Tokyo Bay** |
+| ![Tokyo Bay, clockwise](docs/screenshots/tokyo.png) | ![Tokyo Bay, counterclockwise](docs/screenshots/tokyo-ccw.png) |
+| **Hiroshima** | **Hiroshima** |
+| ![Hiroshima, clockwise](docs/screenshots/hiroshima.png) | ![Hiroshima, counterclockwise](docs/screenshots/hiroshima-ccw.png) |
 | **Matsumoto** | **Matsumoto** |
-| ![Matsumoto vpravo](docs/screenshots/matsumoto.png) | ![Matsumoto vlevo](docs/screenshots/matsumoto-ccw.png) |
+| ![Matsumoto, clockwise](docs/screenshots/matsumoto.png) | ![Matsumoto, counterclockwise](docs/screenshots/matsumoto-ccw.png) |
 | **Hakodate** | **Hakodate** |
-| ![Hakodate vpravo](docs/screenshots/hakodate.png) | ![Hakodate vlevo](docs/screenshots/hakodate-ccw.png) |
+| ![Hakodate, clockwise](docs/screenshots/hakodate.png) | ![Hakodate, counterclockwise](docs/screenshots/hakodate-ccw.png) |
 
-### Jokohama v regionálním scénáři
+### Yokohama in the Tokyo Bay scenario
 
-![Jokohama v samostatném výřezu Tokijského zálivu s Japan Set, otočení vlevo](docs/screenshots/yokohama.png)
+![Yokohama on the counterclockwise Tokyo Bay map with Japan Set](docs/screenshots/yokohama.png)
 
-Výřez Tokijského zálivu (100 × 100 km, 512 × 512 políček, 110 obcí) najdeš mezi artefakty úspěšného běhu GitHub Actions pod názvem `tokyo-vanilla` nebo `tokyo-jgr`. Každý obsahuje základní variantu vpravo a Japan Set vlevo.
+The regional Tokyo Bay map covers 100 × 100 km on 512 × 512 tiles and includes 110 towns. Download the `tokyo-vanilla` or `tokyo-jgr` artifact from a successful GitHub Actions run. Each contains the clockwise base scenario and the counterclockwise Japan Set scenario.
 
-## Sestavení ze zdrojů
+## Building from source
 
-Příkazy spouštěj v kořeni repozitáře. Generátor vyžaduje Python 3.12 nebo novější. Pro sestavení editoru jsou potřeba C++20, CMake, Ninja, curl a vývojové knihovny pro PNG, LZO, LZMA a Zstandard. Seznam balíčků pro Ubuntu obsahuje [akce pro přípravu prostředí](.github/actions/setup/action.yml). Na macOS se používá Xcode nebo Command Line Tools a knihovny z Homebrew.
+Run the commands below from the repository root. The generator requires Python 3.12 or later. To build the editor, install a C++20 compiler, CMake, Ninja, curl and the development libraries for PNG, LZO, LZMA and Zstandard. See the [setup action](.github/actions/setup/action.yml) for the Ubuntu package list. On macOS, use Xcode or Command Line Tools and install the libraries with Homebrew.
 
 ```sh
 python3 -m venv .venv
@@ -66,9 +69,11 @@ python -m japanmap tokyo --engine both
 python -m japanmap 4k --ccw --japan-set
 ```
 
-Přepínače `--ccw` a `--japan-set` lze použít samostatně i společně. Bez nich vznikne původní orientace bez NewGRF. Varianta Japan Set stáhne při prvním sestavení tři ověřené balíčky z BaNaNaS do místní cache.
+Use `--ccw` and `--japan-set` separately or together. With neither flag, the generator builds the clockwise base scenario. The first Japan Set build downloads the three NewGRF packages from BaNaNaS, verifies their checksums and caches them locally.
 
-Pro jedinou hru stačí místo `all` uvést `vanilla` nebo `jgr`. Přepínač `-j 4` omezí počet souběžných kompilačních úloh. Generátor uloží ověřené ZIPy do `dist/`. Při prvním spuštění si stáhne veřejné vstupy do `.cache/`. Úplná sada geodat má přibližně 237 MB. Další běhy využijí lokální soubory po ověření SHA-256.
+To build a single engine, replace `all` with `vanilla` or `jgr`. Use `-j 4` to limit compilation to four parallel jobs. The generator writes verified ZIPs to `dist/` and caches public input files in `.cache/`. The full geodata download is about 237 MB. Subsequent builds verify the SHA-256 checksums before reusing cached files.
+
+The following commands build and verify all 20 national scenarios, run the tests and lint the code with Ruff.
 
 ```sh
 for size in 1k 2k 4k 8k 16k; do
@@ -82,24 +87,24 @@ python -m pytest -q
 ruff check japanmap tests tools
 ```
 
-Pro 16K doporučujeme stroj s alespoň 16 GB RAM. V lokálním testu na Apple Silicon trvalo vytvoření a ověření této mapy s připravenou cache přibližně 94 sekund. Maximální rezidentní paměť jednoho procesu byla asi 6,6 GiB. Generátor a engine část času běží současně. Čísla nevyjadřují nároky rozehrané dopravní sítě.
+For 16K builds, we recommend at least 16 GB of RAM. In a local test on Apple Silicon with cached data, generating and verifying one 16K map took about 94 seconds. Peak resident memory for a single process was about 6.6 GiB. The generator and game engine run concurrently for part of the build. Memory and CPU use during gameplay depend on the transport network you build.
 
-## Co ověřuje generátor
+## How verification works
 
-[Pomocný skript](tools/engine.py) stáhne zdrojové archivy obou her a OpenGFX, ověří jejich kontrolní součty a přeloží čistou verzi enginu. Poté přidá do pracovní kopie editoru dávkový import měst, vnitrozemských vod a uložení scénáře. Instalaci hry v systému nemění. Do balíčků se nepřidávají binární soubory enginu ani grafická sada.
+The [engine build script](tools/engine.py) downloads the game source archives and OpenGFX, verifies their checksums and builds an unmodified game executable. It then patches a local copy of the editor to import towns and inland water and save the scenario in batch mode. Your installed game stays untouched. The ZIPs contain neither game executables nor NewGRF packages.
 
-Před zabalením otevře čistá sestava scénář, spustí simulaci na 160 průchodů herní smyčky a uloží hru. Kontrolní sestava znovu načte uloženou hru a porovná rozměry, rok, počet společností, přítomnost průmyslu, aktivní NewGRF, názvy, obyvatelstvo a souřadnice měst. Chybějící město, přesun přes vodu nebo odchylka větší než čtyři políčka v libovolné ose sestavení zastaví. Kontrola nepokrývá dlouhodobou ekonomiku ani ruční stavbu dopravní sítě.
+Before packaging, the unmodified game opens the scenario, runs 160 iterations of the game loop and saves the game. A verification build reloads the save and checks the map dimensions, year, company count, industries, active NewGRFs, town names, populations and coordinates. The build fails if a town is missing, moves across water or lands more than four tiles from its target along either axis. These checks do not cover the long-term economy or manual construction of a transport network.
 
-Každý ZIP obsahuje i náhled, PNG pro editor, JSON měst, kandidátní masku vnitrozemských vod, nastavení importu a dokumentaci zdrojů. V `placement.json` najdeš pro každou obec výsledek výběru a případný posun. Souřadnice jsou v pořadí řádek, sloupec. `verification.json` obsahuje skutečně načtená města před začátkem hry a po uložení.
+Each ZIP also includes a preview, a PNG heightmap for the editor, town data in JSON, a mask of potential inland water tiles, import settings and source documentation. The file `placement.json` records the selection result and any displacement for each municipality, using row and column coordinates. The file `verification.json` lists the towns in the editor and after reloading the saved game.
 
-## Data a omezení
+## Data sources and limitations
 
-- [Terén a vodstvo](data/terrain.md) využívají Copernicus GLO-90 a geoBoundaries. Rozlišení 90 m stačí i na 16K, kde jedno políčko představuje asi 153 m. Hladinu moře určuje vodní maska. Vnitrozemské vody se umístí jen na volná rovná políčka. Úzké a strmé úseky řek se mohou přerušit.
-- [Seznam měst](data/towns.md) vychází z e-Stat a souřadnic obecních úřadů. Tokio zastupuje 23 zvláštních obvodů. Velikost měst se mění podle herního měřítka. Algoritmus zvýhodňuje prefekturní centra a vybrané ostrovní obce. Soubor lze znovu vytvořit pomocí `python tools/fetch_towns.py`.
-- Volitelný příkaz `python -m japanmap.check_local --tiles "$TILES_URL" --nominatim "$NOMINATIM_URL" --osrm "$OSRM_URL"` zkontroluje vrstvy JP dlaždic, polohu tří měst a dostupnost silničního koridoru Tokio – Nagoja – Ósaka. Adresy se neukládají. CI tyto služby nepotřebuje.
+- [Terrain and water data](data/terrain.md) (in Czech) come from Copernicus GLO-90 and geoBoundaries. The 90 m elevation data cover even the 16K map, where each tile spans about 153 m. A water mask defines sea level. The generator places inland water only on flat, unoccupied tiles, so narrow or steep river sections may have gaps.
+- The [town dataset](data/towns.md) (in Czech) uses e-Stat census data and the coordinates of municipal offices. Tokyo represents the 23 special wards. Town sizes scale with the map. Prefectural capitals and selected island communities take priority. Run `python tools/fetch_towns.py` to rebuild the dataset.
+- To check the Japanese map tile layers, the locations of three cities and the Tokyo–Nagoya–Osaka road corridor, optionally run `python -m japanmap.check_local --tiles "$TILES_URL" --nominatim "$NOMINATIM_URL" --osrm "$OSRM_URL"`. The command does not store service addresses. CI runs independently of these services.
 
 ## GitHub Actions
 
-[Workflow](.github/workflows/maps.yml) na pull requestu prověří oba enginy na Tokijském zálivu. Ruční spuštění vytvoří 20 celostátních scénářů bez vydání. Při pushi na `main` se podle Conventional Commits vyhodnotí verze. `fix:` znamená PATCH, `feat:` MINOR, `feat!:` nebo `BREAKING CHANGE:` MAJOR. Samotné změny `docs:` vydání nespouštějí.
+The [workflow](.github/workflows/maps.yml) tests both engines on the Tokyo Bay map for each pull request. A manual run builds all 20 national scenarios without publishing a release. On pushes to `main`, semantic-release uses Conventional Commits to determine the next version. A `fix:` commit increments the patch version, `feat:` increments the minor version, and `feat!:` or a `BREAKING CHANGE:` footer increments the major version. Changes with only `docs:` commits do not trigger a release.
 
-Až po úspěchu všech 20 variant vytvoří semantic-release tag `vX.Y.Z`, GitHub Release, poznámky, 20 ZIPů a `SHA256SUMS`. První vydání bez předchozího tagu má verzi 1.0.0. Publikace používá vestavěný GitHub token.
+Once all 20 scenarios pass verification, semantic-release creates a `vX.Y.Z` tag and publishes a GitHub Release with release notes, 20 ZIP files and `SHA256SUMS`. The first release starts at 1.0.0. Publishing uses the built-in GitHub token.
