@@ -1,0 +1,36 @@
+name: Prepare map builder
+description: Install Python dependencies and build both the exporter and stock reader
+inputs:
+  engine:
+    description: vanilla or jgr
+    required: true
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v6
+      with:
+        python-version: '3.13'
+        cache: pip
+        cache-dependency-path: pyproject.toml
+    - shell: bash
+      run: |
+        python -m pip install -e '.[test]'
+        sudo apt-get update
+        sudo apt-get install -y --no-install-recommends ninja-build libpng-dev liblzo2-dev liblzma-dev libzstd-dev libicu-dev libfontconfig-dev libharfbuzz-dev libcurl4-openssl-dev
+    - uses: actions/cache@v5
+      id: engines
+      with:
+        path: |
+          .cache/engines/${{ inputs.engine }}-build/openttd
+          .cache/engines/${{ inputs.engine }}-build/stock
+          .cache/engines/${{ inputs.engine }}-build/baseset
+          .cache/engines/${{ inputs.engine }}-build/lang
+          .cache/engines/${{ inputs.engine }}-build/ai
+          .cache/engines/${{ inputs.engine }}-build/game
+          .cache/engines/${{ inputs.engine }}-build/scripts
+        key: ubuntu24-${{ runner.arch }}-${{ inputs.engine }}-${{ hashFiles('tools/engine.py') }}
+    - if: steps.engines.outputs.cache-hit != 'true'
+      shell: bash
+      env:
+        ENGINE: ${{ inputs.engine }}
+      run: python tools/engine.py "$ENGINE" -j 3

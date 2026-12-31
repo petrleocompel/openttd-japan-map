@@ -1,0 +1,108 @@
+name: Japan maps
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: maps-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        engine: [vanilla, jgr]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: ./.github/actions/setup
+        with:
+          engine: ${{ matrix.engine }}
+      - run: |
+          ruff check japanmap tests tools
+          python -m pytest -q
+          python -m japanmap tokyo --engine ${{ matrix.engine }}
+      - uses: actions/upload-artifact@v6
+        with:
+          name: tokyo-${{ matrix.engine }}
+          path: dist/*.zip
+          if-no-files-found: error
+
+  candidate:
+    if: github.event_name == 'push'
+    needs: test
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    outputs:
+      release: ${{ steps.version.outputs.release }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - id: version
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          node --input-type=module <<'JS'
+          import release from "semantic-release";
+          import { appendFileSync } from "node:fs";
+          const next = await release({dryRun: true});
+          appendFileSync(process.env.GITHUB_OUTPUT, "release=" + Boolean(next) + "\n");
+          JS
+
+  build:
+    needs: [test, candidate]
+    if: always() && needs.test.result == 'success' && (github.event_name == 'workflow_dispatch' || needs.candidate.outputs.release == 'true')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [1k, 2k, 4k, 8k, 16k]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: ./.github/actions/setup
+        with:
+          engine: ${{ (matrix.profile == '8k' || matrix.profile == '16k') && 'jgr' || 'vanilla' }}
+      - run: python -m japanmap ${{ matrix.profile }}
+      - uses: actions/upload-artifact@v6
+        with:
+          name: japan-${{ matrix.profile }}
+          path: dist/*.zip
+          if-no-files-found: error
+
+  release:
+    if: github.event_name == 'push'
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 26
+          cache: npm
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: japan-*
+          merge-multiple: true
+          path: dist
+      - run: python3 tools/verify_packages.py
+      - run: npm ci --ignore-scripts
+      - run: npm run release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -1,0 +1,45 @@
+{
+  "name": "openttd-japan-map",
+  "private": true,
+  "scripts": {
+    "release": "semantic-release"
+  },
+  "release": {
+    "branches": [
+      "main"
+    ],
+    "plugins": [
+      [
+        "@semantic-release/commit-analyzer",
+        {
+          "preset": "conventionalcommits"
+        }
+      ],
+      [
+        "@semantic-release/release-notes-generator",
+        {
+          "preset": "conventionalcommits"
+        }
+      ],
+      [
+        "@semantic-release/github",
+        {
+          "assets": [
+            "dist/*.zip",
+            "dist/SHA256SUMS"
+          ],
+          "successComment": false,
+          "failComment": false,
+          "releasedLabels": false
+        }
+      ]
+    ]
+  },
+  "devDependencies": {
+    "@semantic-release/commit-analyzer": "^14.0.0",
+    "@semantic-release/github": "^13.0.2",
+    "@semantic-release/release-notes-generator": "^15.0.1",
+    "conventional-changelog-conventionalcommits": "^10.4.3",
+    "semantic-release": "^26.0.3"
+  }
+}

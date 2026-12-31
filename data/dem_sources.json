@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "id": "copernicus-dem-glo-90",
+      "name": "Copernicus DEM GLO-90 (DGED/COG 3 arcsec) + Water Body Mask (WBM)",
+      "provider": "European Space Agency (ESA) / Airbus, hosted on AWS Registry of Open Data",
+      "release": "Copernicus_DSM_COG_30 (public AWS bucket copernicus-dem-90m, tileList Last-Modified 2022-05-09)",
+      "base_url": "https://copernicus-dem-90m.s3.eu-central-1.amazonaws.com",
+      "tile_list_url": "https://copernicus-dem-90m.s3.eu-central-1.amazonaws.com/tileList.txt",
+      "tile_list_sha256": "e5a5efe088e70506bc1007d22006bdcb09b0ec03177b62f9652363c13f49ed97",
+      "license": "Copernicus DEM Licence (ESA Free and Open, commercial & non-commercial redistribution permitted with attribution)",
+      "license_url": "https://spacedata.copernicus.eu/documents/20123/121286/CSCDA_ESA_Mission-specific+Annex_31_Oct_22.pdf",
+      "attribution": "Produced using Copernicus WorldDEM™-90 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+      "vertical_datum": "EGM2008",
+      "horizontal_crs": "EPSG:4326",
+      "native_resolution_arcsec": 3,
+      "native_resolution_m_approx": 90,
+      "japan_tile_count": 120,
+      "wbm_tile_count": 120,
+      "glo30_coverage_check": {
+        "checked_tiles": 120,
+        "glo30_available": 120,
+        "missing_in_glo30": [],
+        "reason_glo90_chosen": "All 120 de-facto Japan tiles exist in both GLO-90 and GLO-30 (0 gaps). GLO-90 DEM+WBM is 233.0 MB vs ~1.88 GB for GLO-30 DEM alone, while native ~90 m spacing already exceeds every target map profile from Tokyo 512 (195 m/px) up to JP 16K (153 m/px)."
+      }
+    },
+    {
+      "id": "geoboundaries-jpn-adm0",
+      "name": "geoBoundaries Open JPN ADM0 (Simplified)",
+      "provider": "William & Mary geoLab (geoBoundaries), derived from Geospatial Information Authority of Japan (GSI) / MLIT",
+      "boundary_id": "JPN-ADM0-22093344",
+      "url": "https://www.geoboundaries.org/data/snapshots/64c2d8ecd0fe8481558ab931dbeeb8a5f74353ee79406e3b10576d22fb4e03ed/gbOpen/JPN/ADM0/geoBoundaries-JPN-ADM0_simplified.geojson",
+      "sha256": "0b288cfc84a1f5e987c8529d00e50970bfa3de9119c72cf58ca44aaa83b9a01d",
+      "bytes": 2501667,
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Runfola D, Anderson A, Baier H, Crittenden M, Dowker E, Fuhrig S, et al. (2020) geoBoundaries: A global database of political administrative boundaries. PLoS ONE 15(4): e0231866.",
+      "horizontal_crs": "EPSG:4326",
+      "filtering_note": "52 polygons east of Nemuro Strait / Goyomai Channel (Russian-administered Habomai, Shikotan, Kunashiri, Etorofu) are excluded so only de-facto Japanese territory covered by the 47-prefecture census is kept. A 1500 m metric coastal buffer prevents simplified vector boundaries from clipping ports, breakwaters, and reclaimed islands (Odaiba, Haneda, Kansai Intl Airport)."
+    }
+  ],
+  "processing": {
+    "ref_max_elev_m": 3776.0,
+    "land_frac_threshold": 0.5,
+    "japan_mask_buffer_m": 1500.0,
+    "wbm_land_classes": [
+      0,
+      2,
+      3
+    ],
+    "wbm_ocean_class": 1,
+    "wbm_inland_water_classes": [
+      2,
+      3
+    ],
+    "openttd_4k_max_height_setting": 48,
+    "openttd_height_formula": "0 if gray == 0 else 1 + (gray - 1) * max_height // 255",
+    "resampling_downsample": "average",
+    "resampling_upsample": "bilinear",
+    "block_size": 2048
+  },
+  "verified_profiles": {
+    "tokyo_512": {
+      "size": 512,
+      "crs": "EPSG:32654",
+      "bounds": [
+        345000.0,
+        3880000.0,
+        445000.0,
+        3980000.0
+      ],
+      "pixel_size_m": 195.3125,
+      "tiles_used": 2,
+      "land_percent": 76.29,
+      "max_uint8": 27,
+      "array_sha256": "729ee0de2abac986918950153c9d3703676e19cff5ed145773efb446337bc04b"
+    },
+    "jp_4k": {
+      "size": 4096,
+      "crs": "+proj=aeqd +lat_0=34.8 +lon_0=134 +datum=WGS84 +units=m +no_defs",
+      "bounds": [
+        -1250000.0,
+        -1250000.0,
+        1250000.0,
+        1250000.0
+      ],
+      "pixel_size_m": 610.3515625,
+      "tiles_used": 120,
+      "land_percent": 5.97,
+      "max_uint8": 246,
+      "prefectural_capitals_on_land": 47,
+      "array_sha256": "de2d3a34b167885727be301f39a6fde65fd271f9e9382cfeaaf119f1a583d1ad"
+    }
+  }
+}
