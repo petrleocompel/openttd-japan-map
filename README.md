@@ -4,7 +4,9 @@ Scénáře pro OpenTTD 16.0 a JGR Patch Pack 0.74.0. Hra začíná v roce 1950 v
 
 [Stáhnout scénáře](https://github.com/petrleocompel/openttd-japan-map/releases/latest) · [Mapa celého Japonska](docs/japan-4k.png) · [GitHub Actions](https://github.com/petrleocompel/openttd-japan-map/actions/workflows/maps.yml)
 
-![Tokio a Kawasaki u Tokijského zálivu ve scénáři 4K](docs/screenshots/tokyo.png)
+![Centrum Tokia s japonskými budovami na mapě 4K](docs/screenshots/tokyo.png)
+
+*Tokio na mapě 4K s [japonskými NewGRF](#záběry-ze-hry). Scénáře ke stažení fungují bez doplňků.*
 
 ## Jak začít hrát
 
@@ -25,15 +27,21 @@ Celostátní scénáře zachovávají všech 47 prefekturních center. Pokrývaj
 
 ## Záběry ze hry
 
-Snímky pocházejí z OpenTTD 16.0 s grafikou OpenGFX 8.0. Kliknutím na snímek ho otevřeš v plném rozlišení.
+Pro snímky jsme v OpenTTD 16.0 použili OpenGFX 8.0 a tři doplňky Japan Set od autorů stevenh a dandan. V nabídce online obsahu je najdeš pod názvy [JapanSet Landscape 3.2](https://bananas.openttd.org/package/newgrf/52453200), [Japanese Trees 3.0](https://bananas.openttd.org/package/newgrf/52453300) a [Japanese Buildings 3.1](https://bananas.openttd.org/package/newgrf/52453400).
+
+Ukázkové mapy vznikly ze stejných dat terénu, vodstva a měst se zapnutými NewGRF už při importu do editoru. Vydané scénáře tyto doplňky neobsahují. Samotné stažení NewGRF vzhled hotového scénáře nezmění.
 
 **Hakodate na jihu Hokkaidó · 4K**
 
-![Poloostrov s majákem a město Hakodate u moře](docs/screenshots/hakodate.png)
+![Pobřeží a zástavba města Hakodate](docs/screenshots/hakodate.png)
 
 **Matsumoto v Japonských Alpách · 4K**
 
-![Matsumoto, okolní pole a horské svahy](docs/screenshots/matsumoto.png)
+![Matsumoto v údolí mezi horskými svahy](docs/screenshots/matsumoto.png)
+
+**Hirošima u Vnitřního moře · 4K**
+
+![Hirošima na pobřeží mezi zalesněnými kopci](docs/screenshots/hiroshima.png)
 
 **Jokohama · samostatný výřez Tokijského zálivu 512 × 512**
 
